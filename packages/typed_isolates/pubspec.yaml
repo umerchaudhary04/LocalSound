@@ -1,0 +1,8 @@
+name: typed_isolates
+description: Pure Dart typed request/event wrapper over Dart Isolate for LocalSound.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.11.0

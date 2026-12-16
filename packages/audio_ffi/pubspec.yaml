@@ -1,0 +1,12 @@
+name: audio_ffi
+description: Pure Dart FRB v2 bindings wrapping localsound_core.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter_rust_bridge: ^2.13.0
+  meta: ^1.16.0

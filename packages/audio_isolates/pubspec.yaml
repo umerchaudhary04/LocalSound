@@ -1,0 +1,15 @@
+name: audio_isolates
+description: Pure Dart worker isolate bridge and pure task helpers over typed_isolates and audio_ffi.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  audio_ffi:
+    path: ../audio_ffi
+  refena: ^3.7.0
+  typed_isolates:
+    path: ../typed_isolates

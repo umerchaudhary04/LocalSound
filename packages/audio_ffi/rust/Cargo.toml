@@ -1,0 +1,15 @@
+[package]
+name = "rust_lib_audio_ffi"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+path = "lib.rs"
+
+[dependencies]
+flutter_rust_bridge = "=2.13.0"
+localsound_core = { path = "../../core", features = ["full"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync"] }

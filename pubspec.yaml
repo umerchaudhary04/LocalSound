@@ -1,0 +1,12 @@
+name: localsound_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+workspace:
+  - app
+  - packages/typed_isolates
+  - packages/audio_isolates
+  - packages/audio_ffi
+  - packages/audio_ffi/rust_builder

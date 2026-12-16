@@ -1,0 +1,23 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Dart & Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.fvm/flutter_sdk
+
+# Native build artifacts
+packages/audio_ffi/rust_builder/android/.cxx/
+packages/audio_ffi/rust_builder/ios/.symlinks/
+packages/audio_ffi/rust_builder/macos/Flutter/ephemeral/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
