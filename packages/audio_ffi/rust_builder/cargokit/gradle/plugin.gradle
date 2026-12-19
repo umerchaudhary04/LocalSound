@@ -52,7 +52,8 @@ abstract class CargoKitBuildTask extends DefaultTask {
         def executableName = Os.isFamily(Os.FAMILY_WINDOWS) ? "run_build_tool.cmd" : "run_build_tool.sh"
         def path = Paths.get(new File(pluginFile).parent, "..", executableName);
 
-        def manifestDir = Paths.get(project.buildscript.sourceFile.parent, project.cargokit.manifestDir)
+        def realSourceParent = project.buildscript.sourceFile.toPath().toRealPath().parent
+        def manifestDir = realSourceParent.resolve(project.cargokit.manifestDir).normalize().toString()
 
         def rootProjectDir = project.rootProject.projectDir
 

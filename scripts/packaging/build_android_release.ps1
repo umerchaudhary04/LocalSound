@@ -14,7 +14,16 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Output "`n=== Step 2: Pre-Flight JDK 17/21 Compatibility Check (Gradle 8.14 Gate) ==="
+if (-not $env:JAVA_HOME) {
+    $discoveredJdk = Get-ChildItem "$env:USERPROFILE\.jdks\jdk-21*","$env:USERPROFILE\.jdks\jdk-17*","C:\Program Files\Eclipse Adoptium\jdk-21*","C:\Program Files\Eclipse Adoptium\jdk-17*" -Directory -ErrorAction SilentlyContinue |
+        Sort-Object Name -Descending |
+        Select-Object -First 1
+    if ($discoveredJdk) {
+        $env:JAVA_HOME = $discoveredJdk.FullName
+    }
+}
 $javaExe = if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME "bin\java.exe"))) {
+    $env:PATH = "$(Join-Path $env:JAVA_HOME 'bin');$env:PATH"
     Join-Path $env:JAVA_HOME "bin\java.exe"
 } else {
     (Get-Command java -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -ErrorAction SilentlyContinue)
@@ -52,6 +61,7 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Output "`n=== Step 4: Build Flutter Android Release ($ArtifactType) ==="
 $flutterBat = "C:\Users\Umer\fvm\versions\3.41.6\bin\flutter.bat"
+$env:FLUTTER_ROOT = "C:\Users\Umer\fvm\versions\3.41.6"
 Push-Location (Join-Path $RepoRoot "app")
 try {
     & $flutterBat build $ArtifactType --release
