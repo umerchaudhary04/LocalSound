@@ -1,4 +1,4 @@
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 
 use uuid::Uuid;
@@ -31,6 +31,54 @@ impl MobileForegroundGate for AlwaysForegroundGate {
     }
 
     fn notify_incoming_request(&self, _sender_fingerprint: &str) {}
+}
+
+/// Option A runtime gate tracking live foreground eligibility (`Android 14–17 FGS` /
+/// `iOS AVAudioSession`) and recording incoming PC `/prepare-stream` requests received while
+/// backgrounded so the native layer can surface an Accept/Decline notification.
+#[derive(Debug, Clone)]
+pub struct AtomicForegroundGate {
+    foreground_ready: Arc<AtomicBool>,
+    pending_incoming_sender: Arc<Mutex<Option<String>>>,
+}
+
+impl AtomicForegroundGate {
+    pub fn new(initial_foreground_ready: bool) -> Self {
+        Self {
+            foreground_ready: Arc::new(AtomicBool::new(initial_foreground_ready)),
+            pending_incoming_sender: Arc::new(Mutex::new(None)),
+        }
+    }
+
+    pub fn foreground_flag(&self) -> Arc<AtomicBool> {
+        Arc::clone(&self.foreground_ready)
+    }
+
+    pub fn set_foreground_ready(&self, ready: bool) {
+        self.foreground_ready.store(ready, Ordering::Release);
+    }
+
+    pub fn peek_pending_incoming(&self) -> Option<String> {
+        self.pending_incoming_sender.lock().ok().and_then(|g| g.clone())
+    }
+
+    pub fn clear_pending_incoming(&self) {
+        if let Ok(mut slot) = self.pending_incoming_sender.lock() {
+            *slot = None;
+        }
+    }
+}
+
+impl MobileForegroundGate for AtomicForegroundGate {
+    fn is_foreground_ready(&self) -> bool {
+        self.foreground_ready.load(Ordering::Acquire)
+    }
+
+    fn notify_incoming_request(&self, sender_fingerprint: &str) {
+        if let Ok(mut slot) = self.pending_incoming_sender.lock() {
+            *slot = Some(sender_fingerprint.to_string());
+        }
+    }
 }
 
 /// Snapshot of an active audio stream session.
@@ -92,6 +140,12 @@ impl SessionCoordinator {
 
     pub fn snapshot(&self) -> SessionState {
         self.state.lock().map(|g| g.clone()).unwrap_or(SessionState::Idle)
+    }
+
+    /// Lock-free read of the active `session_token` for UDP RTP data-plane packet validation.
+    pub fn active_session_token(&self) -> Option<u32> {
+        let token = self.active_guard_token.load(Ordering::Acquire);
+        (token != 0).then_some(token)
     }
 
     /// Acquires `PendingAudioSessionGuard`. Returns `Err(SessionConflict)` (`HTTP 409`) if another

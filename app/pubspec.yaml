@@ -34,9 +34,13 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   refena_flutter: ^3.7.0
   rust_lib_audio_ffi:
     path: ../packages/audio_ffi/rust_builder
+  slang: ^4.4.0
+  slang_flutter: ^4.4.0
 
 dev_dependencies:
   flutter_test:

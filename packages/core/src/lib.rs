@@ -14,12 +14,18 @@ pub mod multicast;
 #[cfg(feature = "http")]
 pub mod http;
 
-/// Phase 3 placeholder: Windows WASAPI, macOS cidre/CoreAudio, and Linux PipeWire capture engines.
-#[cfg(feature = "audio-capture")]
-pub mod capture {}
+#[cfg(feature = "audio-codec")]
+pub mod audio_codec;
 
-/// Phase 4 placeholder: Android Oboe and iOS CoreAudio playout engines.
+#[cfg(feature = "jitter")]
+pub mod jitter;
+
+/// Phase 3: Windows WASAPI, macOS cidre/CoreAudio, and Linux PipeWire capture engines.
+#[cfg(feature = "audio-capture")]
+pub mod capture;
+
+/// Phase 4: Mobile playout receiver, lock-free Oboe/CoreAudio callbacks, and mock backend.
 #[cfg(feature = "audio-playout")]
-pub mod playout {}
+pub mod playout;
 
 pub use error::{LocalSoundError, Result};

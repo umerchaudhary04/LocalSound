@@ -35,12 +35,23 @@ http = [
     "dep:uuid",
     "dep:ipnet",
 ]
-audio-capture = []
-audio-playout = []
+audio-codec = ["dep:opus"]
+jitter = ["dep:ringbuf"]
+audio-capture = [
+    "audio-codec",
+    "dep:tokio",
+    "dep:wasapi",
+    "dep:windows",
+    "dep:cidre",
+    "dep:pipewire",
+]
+audio-playout = ["audio-codec", "jitter", "dep:tokio", "dep:oboe", "dep:cidre"]
 full = [
     "crypto",
     "multicast",
     "http",
+    "audio-codec",
+    "jitter",
     "audio-capture",
     "audio-playout",
 ]
@@ -68,3 +79,29 @@ hyper-util = { version = "0.1", features = ["tokio", "service"], optional = true
 http-body-util = { version = "0.1", optional = true }
 uuid = { version = "1", features = ["v4"], optional = true }
 ipnet = { version = "2", optional = true }
+opus = { version = "0.4", optional = true }
+ringbuf = { version = "0.6", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+wasapi = { version = "0.28", optional = true }
+windows = { version = "0.62", optional = true, features = [
+    "Win32_Foundation",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_System_Com",
+    "Win32_System_Performance",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+] }
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+cidre = { version = "0.30", optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+oboe = { version = "0.6.1", optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+pipewire = { version = "0.10", optional = true }

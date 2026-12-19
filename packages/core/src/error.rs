@@ -35,6 +35,30 @@ pub enum LocalSoundError {
     #[error("invalid state or payload: {0}")]
     InvalidState(String),
 
+    /// Opus codec error.
+    #[error("Opus codec error: {0}")]
+    Codec(String),
+
+    /// Malformed or unsupported 12-byte RTP header.
+    #[error("malformed RTP packet: {0}")]
+    MalformedRtpPacket(String),
+
+    /// Lock-free ring buffer capacity exceeded.
+    #[error("audio ring buffer overflow")]
+    BufferOverflow,
+
+    /// PC audio capture engine error.
+    #[error("audio capture error: {0}")]
+    Capture(String),
+
+    /// Mobile audio playout engine error.
+    #[error("audio playout error: {0}")]
+    Playout(String),
+
+    /// Audio endpoint is locked in exclusive mode (`AUDCLNT_E_DEVICE_IN_USE` / `AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED`).
+    #[error("audio endpoint exclusive-mode conflict: {0}")]
+    ExclusiveModeConflict(String),
+
     /// Cryptographic or TLS configuration error.
     #[error("TLS/crypto error: {0}")]
     Crypto(String),

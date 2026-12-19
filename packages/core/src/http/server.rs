@@ -26,6 +26,9 @@ struct TlsPeerContext {
     client_cert_fingerprint: Option<String>,
 }
 
+pub type StreamPreparedHook = Arc<dyn Fn(&str, u32, &PrepareStreamRequest) -> crate::error::Result<u16> + Send + Sync>;
+pub type StreamStoppedHook = Arc<dyn Fn() + Send + Sync>;
+
 /// Shared state for the HTTPS control-plane server.
 #[derive(Clone)]
 pub struct ControlPlaneState {
@@ -34,6 +37,8 @@ pub struct ControlPlaneState {
     pub peer_store: PeerStore,
     pub coordinator: SessionCoordinator,
     pub active_guard: Arc<Mutex<Option<ActiveStreamGuard>>>,
+    pub on_stream_prepared: Option<StreamPreparedHook>,
+    pub on_stream_stopped: Option<StreamStoppedHook>,
 }
 
 impl ControlPlaneState {
@@ -49,6 +54,8 @@ impl ControlPlaneState {
             peer_store,
             coordinator,
             active_guard: Arc::new(Mutex::new(None)),
+            on_stream_prepared: None,
+            on_stream_stopped: None,
         }
     }
 }
@@ -182,16 +189,21 @@ async fn handle_prepare_stream(
 ) -> std::result::Result<Json<PrepareStreamResponse>, (StatusCode, String)> {
     let pending = state
         .coordinator
-        .begin_pending(req.sender_fingerprint)
+        .begin_pending(req.sender_fingerprint.clone())
         .map_err(map_error_to_http)?;
 
-    // Allocate an ephemeral UDP media port (Phase 4 binds Oboe/CoreAudio rx onto this port).
-    let udp_probe = UdpSocket::bind("0.0.0.0:0").map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
-    let receiver_udp_port = udp_probe
-        .local_addr()
-        .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?
-        .port();
-    drop(udp_probe);
+    let receiver_udp_port = if let Some(ref hook) = state.on_stream_prepared {
+        hook(&pending.session_id, pending.session_token, &req).map_err(map_error_to_http)?
+    } else {
+        // Allocate an ephemeral UDP media port when no external playout hook is attached.
+        let udp_probe = UdpSocket::bind("0.0.0.0:0").map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+        let port = udp_probe
+            .local_addr()
+            .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?
+            .port();
+        drop(udp_probe);
+        port
+    };
 
     let session_id = pending.session_id.clone();
     let session_token = pending.session_token;
@@ -230,6 +242,9 @@ async fn handle_stop(
 
     if let Ok(mut slot) = state.active_guard.lock() {
         *slot = None;
+    }
+    if let Some(ref hook) = state.on_stream_stopped {
+        hook();
     }
     Ok(StatusCode::NO_CONTENT)
 }

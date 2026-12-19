@@ -1,0 +1,549 @@
+[2026-12-16T20:49:12.527Z DEBUG frb_codegen\src\main.rs:26] cli=Cli { verbose: true, command: Generate(GenerateCommandArgs { watch: false, primary: GenerateCommandArgsPrimary { config_file: None, rust_input: None, dart_output: None, c_output: None, duplicated_c_output: None, rust_root: None, rust_output: None, dart_entrypoint_class_name: None, dart_format_line_length: None, dart_preamble: None, rust_preamble: None, dart_collection_deep_equality: false, no_dart_enums_style: false, no_add_mod_to_lib: false, llvm_path: None, llvm_compiler_opts: None, dart_root: None, no_build_runner: false, extra_headers: None, no_web: false, no_deps_check: false, default_external_library_loader_web_prefix: None, wasm_bindgen_name: None, no_dart3: false, full_dep: false, default_rust_opaque_codec: None, local: false, enable_lifetime: false, type_64bit_int: false, no_default_dart_async: false, no_auto_upgrade_dependency: false, parse_const: false, no_dart_format: false, no_dart_fix: false, no_rust_format: false, stop_on_error: false, dump: None, dump_all: false, rust_features: None }, skip_fvm_install: false }) }
+[2026-12-16T20:49:12.789Z DEBUG frb_codegen\src\library\codegen\config\config_parser.rs:51] Found config file flutter_rust_bridge.yaml
+[2026-12-16T20:49:12.790Z DEBUG frb_codegen\src\library\codegen\mod.rs:38] config=Config { base_dir: Some(""), rust_input: Some("crate"), dart_output: Some("lib/src/rust"), c_output: None, duplicated_c_output: None, rust_root: Some("rust/"), rust_output: None, dart_entrypoint_class_name: None, dart_format_line_length: Some(150), dart_preamble: None, rust_preamble: None, dart_collection_deep_equality: None, dart_enums_style: None, add_mod_to_lib: None, llvm_path: None, llvm_compiler_opts: None, dart_root: None, build_runner: Some(false), extra_headers: None, web: Some(false), deps_check: Some(false), dart3: None, full_dep: None, default_rust_opaque_codec: None, local: None, default_external_library_loader_web_prefix: None, wasm_bindgen_name: None, dart_type_rename: None, enable_lifetime: None, type_64bit_int: None, default_dart_async: None, auto_upgrade_dependency: None, parse_const: None, dart_format: None, dart_fix: None, rust_format: None, stop_on_error: None, dump: None, dump_all: None, rust_features: None } meta_config=MetaConfig { watch: false }
+[2026-12-16T20:49:12.869Z DEBUG frb_codegen\src\library\codegen\config\internal_config_parser\mod.rs:34] InternalConfig.parse base_dir="E:\\LocalSound\\packages\\audio_ffi"
+[2026-12-16T20:51:22.024Z DEBUG frb_codegen\src\library\codegen\mod.rs:42] internal_config=InternalConfig { controller: ControllerInternalConfig { watch: false, watching_paths: ["\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\src"], exclude_paths: ["\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\src\\frb_generated.rs"], max_count: None }, preparer: PreparerInternalConfig { dart_root: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi", deps_check: false, needs_ffigen: false }, parser: ParserInternalConfig { hir: ParserHirInternalConfig { rust_input_namespace_pack: RustInputNamespacePack { rust_input_namespace_prefixes: [Namespace { joined_path: "crate" }], rust_output_path_namespace: Namespace { joined_path: "crate::frb_generated" } }, rust_crate_dir: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust", third_party_crate_names: [], rust_features: None, parse_const: false }, mir: ParserMirInternalConfig { rust_input_namespace_pack: RustInputNamespacePack { rust_input_namespace_prefixes: [Namespace { joined_path: "crate" }], rust_output_path_namespace: Namespace { joined_path: "crate::frb_generated" } }, force_codec_mode_pack: Some(CodecModePack { dart2rust: Pde, rust2dart: Pde }), default_stream_sink_codec: Sse, default_rust_opaque_codec: Moi, stop_on_error: false, enable_lifetime: false, type_64bit_int: false, default_dart_async: true } }, generator: GeneratorInternalConfig { api_dart: GeneratorApiDartInternalConfig { dart_collection_deep_equality: false, dart_enums_style: true, dart3: true, dart_decl_base_output_path: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust", dart_impl_output_path: TargetOrCommonMap { common: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.dart", io: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.io.dart", web: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.web.dart" }, dart_entrypoint_class_name: "RustLib", dart_preamble: "", dart_type_rename: {} }, wire: GeneratorWireInternalConfig { dart: GeneratorWireDartInternalConfig { has_ffigen: false, web_enabled: false, llvm_path: ["/opt/homebrew/opt/llvm", "/usr/local/opt/llvm", "/usr/lib/llvm-9", "/usr/lib/llvm-10", "/usr/lib/llvm-11", "/usr/lib/llvm-12", "/usr/lib/llvm-13", "/usr/lib/llvm-14", "/usr/lib/", "/usr/lib64/", "C:/Program Files/llvm", "C:/msys64/mingw64"], llvm_compiler_opts: "", dart_root: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi", extra_headers: "", dart_impl_output_path: TargetOrCommonMap { common: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.dart", io: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.io.dart", web: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.web.dart" }, dart_output_class_name_pack: DartOutputClassNamePack { entrypoint_class_name: "RustLib", api_class_name: "RustLibApi", api_impl_class_name: "RustLibApiImpl", api_impl_platform_class_name: "RustLibApiImplPlatform", wire_class_name: "RustLibWire", wasm_module_name: "RustLibWasmModule" }, default_external_library_loader: GeneratorWireDartDefaultExternalLibraryLoaderInternalConfig { stem: "rust_lib_audio_ffi", io_directory: "rust/target/release/", web_prefix: "pkg/", wasm_bindgen_name: "wasm_bindgen" }, c_symbol_prefix: "frbgen_audio_ffi_" }, rust: GeneratorWireRustInternalConfig { rust_crate_dir: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust", web_enabled: false, rust_output_path: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\src\\frb_generated.rs", c_symbol_prefix: "frbgen_audio_ffi_", has_ffigen: false, default_stream_sink_codec: Sse, default_rust_opaque_codec: Moi, rust_preamble: "" }, c: GeneratorWireCInternalConfig { enable: false, rust_crate_dir: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust", rust_output_path: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\src\\frb_generated.rs", c_output_path: None, c_symbol_prefix: "frbgen_audio_ffi_" } } }, polisher: PolisherInternalConfig { duplicated_c_output_path: [], dart_format_line_length: 150, dart_format: true, dart_fix: true, rust_format: true, add_mod_to_lib: true, build_runner: false, web_enabled: false, dart_output: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust", dart_root: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi", rust_crate_dir: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust", rust_output_path: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\src\\frb_generated.rs", c_output_path: None, enable_auto_upgrade: true, fvm_install_mode: Normal }, dumper: DumperInternalConfig { dump_contents: [], dump_directory: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\target\\frb_dump" } }
+[2026-12-16T20:51:22.096Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:26] Guessing toolchain the runner is run into
+[2026-12-16T20:51:22.130Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:367] Checking if "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\pubspec.yaml" is a workspace root pubspec...
+[2026-12-16T20:51:22.130Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:397] Checking for pubspec at "\\\\?\\E:\\LocalSound\\packages\\pubspec.yaml"
+[2026-12-16T20:51:22.214Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:397] Checking for pubspec at "\\\\?\\E:\\LocalSound\\pubspec.yaml"
+[2026-12-16T20:51:22.251Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:367] Checking if "\\\\?\\E:\\LocalSound\\pubspec.yaml" is a workspace root pubspec...
+[2026-12-16T20:51:22.251Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:54] "\\\\?\\E:\\LocalSound\\packages\\audio_ffi" is in a workspace, with root at "\\\\?\\E:\\LocalSound"
+[2026-12-16T20:51:22.641Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm --version" current_dir=None cmd="powershell" "-noprofile" "-command" "& fvm --version"
+[2026-12-16T20:51:43.273Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm --version" stdout=4.3.2
+ stderr=
+[2026-12-16T20:51:43.434Z INFO frb_codegen\src\library\commands\fvm.rs:56] Installing Flutter version via FVM…
+[2026-12-16T20:51:43.434Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm install" current_dir=None cmd="powershell" "-noprofile" "-command" "& fvm install"
+[2026-12-16T20:53:26.423Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm install" stdout=✓ Flutter SDK: SDK Version : 3.41.6 is already installed.
+Dependencies resolved offline.
+✓ Project now uses Flutter SDK : SDK Version : 3.41.6
+ stderr=
+[2026-12-16T20:53:26.423Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm dart --version" current_dir=None cmd="powershell" "-noprofile" "-command" "& fvm dart --version"
+[2026-12-16T20:53:49.204Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm dart --version" stdout=Dart SDK version: 3.11.4 (stable) (Tue Mar 24 01:02:20 2026 -0700) on "windows_x64"
+ stderr=
+[2026-12-16T20:53:50.495Z DEBUG frb_codegen\src\library\commands\cargo_expand\mod.rs:27] run_cargo_expand manifest_dir= rust_crate_dir="\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust"
+[2026-12-16T20:53:50.496Z DEBUG frb_codegen\src\library\commands\cargo_expand\real.rs:69] Running cargo expand in '"\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust"'
+[2026-12-16T20:53:50.659Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=cargo args="expand --lib --theme=none --ugly" current_dir=Some("\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust") cmd="cargo" "expand" "--lib" "--theme=none" "--ugly"
+[2026-12-16T20:55:05.200Z WARN frb_codegen\src\library\commands\command_runner.rs:217] command="cargo" "expand" "--lib" "--theme=none" "--ugly" stdout= stderr=error: no such command: `expand`
+
+help: view all installed commands with `cargo --list`
+help: find a package to install `expand` with `cargo search cargo-expand`
+
+[2026-12-16T20:55:05.562Z INFO frb_codegen\src\library\commands\cargo_expand\real.rs:115] Cargo expand is not installed. Automatically install and re-run.
+[2026-12-16T20:55:05.563Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=cargo args="install cargo-expand" current_dir=None cmd="cargo" "install" "cargo-expand"
+[2026-12-17T16:04:38.497Z DEBUG frb_codegen\src\main.rs:26] cli=Cli { verbose: true, command: Generate(GenerateCommandArgs { watch: false, primary: GenerateCommandArgsPrimary { config_file: None, rust_input: None, dart_output: None, c_output: None, duplicated_c_output: None, rust_root: None, rust_output: None, dart_entrypoint_class_name: None, dart_format_line_length: None, dart_preamble: None, rust_preamble: None, dart_collection_deep_equality: false, no_dart_enums_style: false, no_add_mod_to_lib: false, llvm_path: None, llvm_compiler_opts: None, dart_root: None, no_build_runner: false, extra_headers: None, no_web: false, no_deps_check: false, default_external_library_loader_web_prefix: None, wasm_bindgen_name: None, no_dart3: false, full_dep: false, default_rust_opaque_codec: None, local: false, enable_lifetime: false, type_64bit_int: false, no_default_dart_async: false, no_auto_upgrade_dependency: false, parse_const: false, no_dart_format: false, no_dart_fix: false, no_rust_format: false, stop_on_error: false, dump: None, dump_all: false, rust_features: None }, skip_fvm_install: false }) }
+[2026-12-17T16:04:38.514Z DEBUG frb_codegen\src\library\codegen\config\config_parser.rs:51] Found config file flutter_rust_bridge.yaml
+[2026-12-17T16:04:38.515Z DEBUG frb_codegen\src\library\codegen\mod.rs:38] config=Config { base_dir: Some(""), rust_input: Some("crate"), dart_output: Some("lib/src/rust"), c_output: None, duplicated_c_output: None, rust_root: Some("rust/"), rust_output: None, dart_entrypoint_class_name: None, dart_format_line_length: Some(150), dart_preamble: None, rust_preamble: None, dart_collection_deep_equality: None, dart_enums_style: None, add_mod_to_lib: None, llvm_path: None, llvm_compiler_opts: None, dart_root: None, build_runner: Some(false), extra_headers: None, web: Some(false), deps_check: Some(false), dart3: None, full_dep: None, default_rust_opaque_codec: None, local: None, default_external_library_loader_web_prefix: None, wasm_bindgen_name: None, dart_type_rename: None, enable_lifetime: None, type_64bit_int: None, default_dart_async: None, auto_upgrade_dependency: None, parse_const: None, dart_format: None, dart_fix: None, rust_format: None, stop_on_error: None, dump: None, dump_all: None, rust_features: None } meta_config=MetaConfig { watch: false }
+[2026-12-17T16:04:38.516Z DEBUG frb_codegen\src\library\codegen\config\internal_config_parser\mod.rs:34] InternalConfig.parse base_dir="E:\\LocalSound\\packages\\audio_ffi"
+[2026-12-17T16:04:58.359Z DEBUG frb_codegen\src\library\codegen\mod.rs:42] internal_config=InternalConfig { controller: ControllerInternalConfig { watch: false, watching_paths: ["\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\src"], exclude_paths: ["\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\src\\frb_generated.rs"], max_count: None }, preparer: PreparerInternalConfig { dart_root: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi", deps_check: false, needs_ffigen: false }, parser: ParserInternalConfig { hir: ParserHirInternalConfig { rust_input_namespace_pack: RustInputNamespacePack { rust_input_namespace_prefixes: [Namespace { joined_path: "crate" }], rust_output_path_namespace: Namespace { joined_path: "crate::frb_generated" } }, rust_crate_dir: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust", third_party_crate_names: [], rust_features: None, parse_const: false }, mir: ParserMirInternalConfig { rust_input_namespace_pack: RustInputNamespacePack { rust_input_namespace_prefixes: [Namespace { joined_path: "crate" }], rust_output_path_namespace: Namespace { joined_path: "crate::frb_generated" } }, force_codec_mode_pack: Some(CodecModePack { dart2rust: Pde, rust2dart: Pde }), default_stream_sink_codec: Sse, default_rust_opaque_codec: Moi, stop_on_error: false, enable_lifetime: false, type_64bit_int: false, default_dart_async: true } }, generator: GeneratorInternalConfig { api_dart: GeneratorApiDartInternalConfig { dart_collection_deep_equality: false, dart_enums_style: true, dart3: true, dart_decl_base_output_path: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust", dart_impl_output_path: TargetOrCommonMap { common: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.dart", io: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.io.dart", web: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.web.dart" }, dart_entrypoint_class_name: "RustLib", dart_preamble: "", dart_type_rename: {} }, wire: GeneratorWireInternalConfig { dart: GeneratorWireDartInternalConfig { has_ffigen: false, web_enabled: false, llvm_path: ["/opt/homebrew/opt/llvm", "/usr/local/opt/llvm", "/usr/lib/llvm-9", "/usr/lib/llvm-10", "/usr/lib/llvm-11", "/usr/lib/llvm-12", "/usr/lib/llvm-13", "/usr/lib/llvm-14", "/usr/lib/", "/usr/lib64/", "C:/Program Files/llvm", "C:/msys64/mingw64"], llvm_compiler_opts: "", dart_root: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi", extra_headers: "", dart_impl_output_path: TargetOrCommonMap { common: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.dart", io: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.io.dart", web: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust\\frb_generated.web.dart" }, dart_output_class_name_pack: DartOutputClassNamePack { entrypoint_class_name: "RustLib", api_class_name: "RustLibApi", api_impl_class_name: "RustLibApiImpl", api_impl_platform_class_name: "RustLibApiImplPlatform", wire_class_name: "RustLibWire", wasm_module_name: "RustLibWasmModule" }, default_external_library_loader: GeneratorWireDartDefaultExternalLibraryLoaderInternalConfig { stem: "rust_lib_audio_ffi", io_directory: "rust/target/release/", web_prefix: "pkg/", wasm_bindgen_name: "wasm_bindgen" }, c_symbol_prefix: "frbgen_audio_ffi_" }, rust: GeneratorWireRustInternalConfig { rust_crate_dir: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust", web_enabled: false, rust_output_path: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\src\\frb_generated.rs", c_symbol_prefix: "frbgen_audio_ffi_", has_ffigen: false, default_stream_sink_codec: Sse, default_rust_opaque_codec: Moi, rust_preamble: "" }, c: GeneratorWireCInternalConfig { enable: false, rust_crate_dir: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust", rust_output_path: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\src\\frb_generated.rs", c_output_path: None, c_symbol_prefix: "frbgen_audio_ffi_" } } }, polisher: PolisherInternalConfig { duplicated_c_output_path: [], dart_format_line_length: 150, dart_format: true, dart_fix: true, rust_format: true, add_mod_to_lib: true, build_runner: false, web_enabled: false, dart_output: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust", dart_root: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi", rust_crate_dir: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust", rust_output_path: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\src\\frb_generated.rs", c_output_path: None, enable_auto_upgrade: true, fvm_install_mode: Normal }, dumper: DumperInternalConfig { dump_contents: [], dump_directory: "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust\\target\\frb_dump" } }
+[2026-12-17T16:04:58.360Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:26] Guessing toolchain the runner is run into
+[2026-12-17T16:04:58.360Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:367] Checking if "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\pubspec.yaml" is a workspace root pubspec...
+[2026-12-17T16:04:58.360Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:397] Checking for pubspec at "\\\\?\\E:\\LocalSound\\packages\\pubspec.yaml"
+[2026-12-17T16:04:58.361Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:397] Checking for pubspec at "\\\\?\\E:\\LocalSound\\pubspec.yaml"
+[2026-12-17T16:04:58.361Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:367] Checking if "\\\\?\\E:\\LocalSound\\pubspec.yaml" is a workspace root pubspec...
+[2026-12-17T16:04:58.361Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:54] "\\\\?\\E:\\LocalSound\\packages\\audio_ffi" is in a workspace, with root at "\\\\?\\E:\\LocalSound"
+[2026-12-17T16:04:58.362Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm --version" current_dir=None cmd="powershell" "-noprofile" "-command" "& fvm --version"
+[2026-12-17T16:05:33.618Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm --version" stdout=4.3.2
+ stderr=
+[2026-12-17T16:05:33.618Z INFO frb_codegen\src\library\commands\fvm.rs:56] Installing Flutter version via FVM…
+[2026-12-17T16:05:33.618Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm install" current_dir=None cmd="powershell" "-noprofile" "-command" "& fvm install"
+[2026-12-17T16:06:13.030Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm install" stdout=✓ Flutter SDK: SDK Version : 3.41.6 is already installed.
+Dependencies resolved offline.
+✓ Project now uses Flutter SDK : SDK Version : 3.41.6
+ stderr=
+[2026-12-17T16:06:13.030Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm dart --version" current_dir=None cmd="powershell" "-noprofile" "-command" "& fvm dart --version"
+[2026-12-17T16:06:17.545Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm dart --version" stdout=Dart SDK version: 3.11.4 (stable) (Tue Mar 24 01:02:20 2026 -0700) on "windows_x64"
+ stderr=
+[2026-12-17T16:06:17.546Z DEBUG frb_codegen\src\library\commands\cargo_expand\mod.rs:27] run_cargo_expand manifest_dir= rust_crate_dir="\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust"
+[2026-12-17T16:06:17.546Z DEBUG frb_codegen\src\library\commands\cargo_expand\real.rs:69] Running cargo expand in '"\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust"'
+[2026-12-17T16:06:17.546Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=cargo args="expand --lib --theme=none --ugly" current_dir=Some("\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust") cmd="cargo" "expand" "--lib" "--theme=none" "--ugly"
+[2026-12-17T16:08:07.009Z WARN frb_codegen\src\library\commands\command_runner.rs:217] command="cargo" "expand" "--lib" "--theme=none" "--ugly" stdout=#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+mod frb_generated {}
+
+use std::net::{IpAddr, SocketAddr};
+use std::sync::{Arc, OnceLock, RwLock};
+use std::time::Duration;
+
+use localsound_core::crypto::IdentityCert;
+use localsound_core::discovery::PeerStore;
+use localsound_core::ffi_hooks::{
+    clear_headless_controls, register_headless_controls,
+};
+use localsound_core::http::client::register_with_peer;
+use localsound_core::http::{
+    ControlPlaneServer, ControlPlaneState, SessionCoordinator,
+};
+use localsound_core::model::{DeviceType, PeerIp, RegisterDto};
+use localsound_core::multicast::{DEFAULT_PORT, bind_multicast_sockets};
+
+/// Summary returned to Dart after initializing `localsound_core` inside the dedicated FRB worker.
+pub struct FfiInitResult {
+    pub local_fingerprint: String,
+    pub multicast_warning: Option<String>,
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for FfiInitResult {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "FfiInitResult",
+            "local_fingerprint", &self.local_fingerprint, "multicast_warning",
+            &&self.multicast_warning)
+    }
+}
+#[automatically_derived]
+impl ::core::clone::Clone for FfiInitResult {
+    #[inline]
+    fn clone(&self) -> Self {
+        FfiInitResult {
+            local_fingerprint: ::core::clone::Clone::clone(&self.local_fingerprint),
+            multicast_warning: ::core::clone::Clone::clone(&self.multicast_warning),
+        }
+    }
+}
+
+/// Immutable peer summary projected from `discovery/store.rs` across FRB.
+pub struct FfiPeerSummary {
+    pub alias: String,
+    pub fingerprint: String,
+    pub ip: String,
+    pub port: u16,
+    pub is_favorite: bool,
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for FfiPeerSummary {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field5_finish(f,
+            "FfiPeerSummary", "alias", &self.alias, "fingerprint",
+            &self.fingerprint, "ip", &self.ip, "port", &self.port,
+            "is_favorite", &&self.is_favorite)
+    }
+}
+#[automatically_derived]
+impl ::core::clone::Clone for FfiPeerSummary {
+    #[inline]
+    fn clone(&self) -> Self {
+        FfiPeerSummary {
+            alias: ::core::clone::Clone::clone(&self.alias),
+            fingerprint: ::core::clone::Clone::clone(&self.fingerprint),
+            ip: ::core::clone::Clone::clone(&self.ip),
+            port: ::core::clone::Clone::clone(&self.port),
+            is_favorite: ::core::clone::Clone::clone(&self.is_favorite),
+        }
+    }
+}
+
+struct CoreRuntime {
+    tokio_rt: tokio::runtime::Runtime,
+    identity: IdentityCert,
+    local_dto: RegisterDto,
+    peer_store: PeerStore,
+    _server: ControlPlaneServer,
+}
+
+static CORE_RUNTIME: OnceLock<RwLock<Option<CoreRuntime>>> = OnceLock::new();
+
+fn runtime_slot() -> &'static RwLock<Option<CoreRuntime>> {
+    CORE_RUNTIME.get_or_init(|| RwLock::new(None))
+}
+
+/// Initializes `localsound_core` (identity cert, HTTPS control plane, graceful multicast bind)
+/// inside the dedicated FRB worker isolate.
+pub fn init_core_state(alias: String, port: u16, is_mobile_receiver: bool)
+    -> Result<FfiInitResult, String> {
+    let tokio_rt =
+        tokio::runtime::Builder::new_multi_thread().enable_all().build().map_err(|e|
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    ::alloc::__export::must_use({
+                            ::alloc::fmt::format(format_args!("Failed to create Tokio runtime: {0}",
+                                    e))
+                        }))?;
+    let identity =
+        IdentityCert::generate_self_signed(&alias).map_err(|e|
+                    e.to_string())?;
+    let local_fingerprint = identity.fingerprint.clone();
+    let effective_port = if port == 0 { DEFAULT_PORT } else { port };
+    let local_dto =
+        RegisterDto {
+            alias,
+            version: "2.2".to_string(),
+            device_model: None,
+            device_type: if is_mobile_receiver {
+                DeviceType::Mobile
+            } else { DeviceType::Desktop },
+            fingerprint: local_fingerprint.clone(),
+            port: effective_port,
+            protocol: "https".to_string(),
+            download: false,
+            announce: Some(true),
+        };
+    let peer_store = PeerStore::new();
+    let coordinator = SessionCoordinator::default();
+    let state =
+        ControlPlaneState::new(identity.clone(), local_dto.clone(),
+            peer_store.clone(), coordinator.clone());
+    register_headless_controls(coordinator,
+        Some(Arc::clone(&state.active_guard)));
+    let bind_addr = SocketAddr::from(([0, 0, 0, 0], port));
+    let server =
+        tokio_rt.block_on(ControlPlaneServer::start(bind_addr,
+                        state)).map_err(|e| e.to_string())?;
+    let multicast_outcome =
+        tokio_rt.block_on(async { bind_multicast_sockets(effective_port) });
+    let multicast_warning =
+        if multicast_outcome.is_degraded() {
+            Some(multicast_outcome.warnings.join("; "))
+        } else { None };
+    if let Ok(mut guard) = runtime_slot().write() {
+        *guard =
+            Some(CoreRuntime {
+                    tokio_rt,
+                    identity,
+                    local_dto,
+                    peer_store,
+                    _server: server,
+                });
+    }
+    Ok(FfiInitResult { local_fingerprint, multicast_warning })
+}
+/// Returns verified peers from `localsound_core`'s canonical `discovery/store.rs`.
+pub fn list_verified_peers() -> Vec<FfiPeerSummary> {
+    let Ok(guard) = runtime_slot().read() else { return Vec::new(); };
+    let Some(rt) = guard.as_ref() else { return Vec::new(); };
+    rt.peer_store.list().into_iter().map(|peer|
+                FfiPeerSummary {
+                    alias: peer.alias,
+                    fingerprint: peer.fingerprint,
+                    ip: peer.ip.ip().to_string(),
+                    port: peer.port,
+                    is_favorite: peer.is_favorite,
+                }).collect()
+}
+/// Manually probes an IP/port via HTTPS `POST /api/localsend/v2/register` (no multicast needed).
+pub fn probe_manual_peer(ip: String, port: u16)
+    -> Result<FfiPeerSummary, String> {
+    let parsed_ip: IpAddr =
+        ip.parse().map_err(|e|
+                    ::alloc::__export::must_use({
+                            ::alloc::fmt::format(format_args!("Invalid IP address \'{0}\': {1}",
+                                    ip, e))
+                        }))?;
+    let peer_ip = PeerIp::from_ip(parsed_ip, 0);
+    let target_addr = peer_ip.to_socket_addr(port);
+    let guard =
+        runtime_slot().read().map_err(|_|
+                    "Core runtime lock poisoned".to_string())?;
+    let rt =
+        guard.as_ref().ok_or_else(||
+                    "Core runtime is not initialized".to_string())?;
+    let verified =
+        rt.tokio_rt.block_on(tokio::time::timeout(Duration::from_secs(3),
+                                register_with_peer(target_addr, peer_ip, &rt.identity,
+                                    &rt.local_dto, None,
+                                    &rt.peer_store))).map_err(|_|
+                            ::alloc::__export::must_use({
+                                    ::alloc::fmt::format(format_args!("Timed out probing {0}",
+                                            target_addr))
+                                }))?.map_err(|e| e.to_string())?;
+    Ok(FfiPeerSummary {
+            alias: verified.alias,
+            fingerprint: verified.fingerprint,
+            ip: verified.ip.ip().to_string(),
+            port: verified.port,
+            is_favorite: verified.is_favorite,
+        })
+}
+/// Deterministically shuts down the Rust control plane and clears headless hooks.
+pub fn shutdown_core() {
+    clear_headless_controls();
+    if let Ok(mut guard) = runtime_slot().write() { *guard = None; }
+}
+ stderr=   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling version_check v0.9.5
+    Checking pin-project-lite v0.2.19
+   Compiling find-msvc-tools v0.1.18
+   Compiling generic-array v0.14.7
+   Compiling shlex v2.0.1
+    Checking cfg-if v1.0.5
+   Compiling cc v1.14.0
+    Checking windows-link v0.2.1
+    Checking futures-core v0.3.34
+    Checking itoa v1.0.19
+    Checking windows-sys v0.61.2
+   Compiling syn v3.0.10
+   Compiling windows_x86_64_msvc v0.52.6
+    Checking memchr v2.8.4
+    Checking bytes v1.12.2
+   Compiling serde_core v1.0.230
+    Checking mio v1.2.6
+    Checking socket2 v0.6.7
+   Compiling ring v0.17.14
+    Checking futures-sink v0.3.34
+    Checking futures-channel v0.3.34
+    Checking http v1.6.0
+   Compiling typenum v1.20.1
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+    Checking slab v0.4.12
+    Checking tokio v1.54.2
+    Checking futures-io v0.3.34
+    Checking futures-task v0.3.34
+    Checking futures-util v0.3.34
+    Checking http-body v1.1.0
+    Checking getrandom v0.2.17
+    Checking log v0.4.35
+    Checking untrusted v0.9.0
+   Compiling httparse v1.10.1
+    Checking zeroize v1.9.2
+    Checking rustls-pki-types v1.16.0
+    Checking windows-targets v0.52.6
+   Compiling tracing-attributes v0.1.32
+    Checking try-lock v0.2.5
+   Compiling zmij v1.0.23
+    Checking tracing-core v0.1.37
+    Checking tower-service v0.3.3
+   Compiling serde v1.0.230
+    Checking want v0.3.2
+    Checking tracing v0.1.45
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling serde_derive v1.0.230
+    Checking num-conv v0.2.2
+    Checking smallvec v1.16.6
+   Compiling getrandom v0.4.4
+    Checking sync_wrapper v1.0.3
+   Compiling serde_json v1.0.157
+    Checking powerfmt v0.2.1
+    Checking time-core v0.1.9
+    Checking percent-encoding v2.3.2
+    Checking tower-layer v0.3.3
+   Compiling rustls v0.23.49
+   Compiling anyhow v1.0.105
+    Checking httpdate v1.0.4
+    Checking atomic-waker v1.1.2
+    Checking deranged v0.5.9
+    Checking hyper v1.13.1
+    Checking form_urlencoded v1.2.3
+   Compiling digest v0.10.7
+    Checking rustls-webpki v0.103.17
+    Checking time v0.3.55
+    Checking http-body-util v0.1.5
+   Compiling dart-sys v4.1.5
+    Checking once_cell v1.21.4
+    Checking mime v0.3.18
+   Compiling thiserror v2.0.21
+   Compiling portable-atomic v1.15.0
+    Checking subtle v2.6.1
+    Checking rustc-demangle v0.1.28
+   Compiling build-target v0.4.0
+    Checking ryu v1.0.23
+    Checking base64 v0.22.1
+    Checking backtrace v0.3.77
+    Checking serde_urlencoded v0.7.1
+   Compiling flutter_rust_bridge v2.13.0
+    Checking pem v3.0.6
+   Compiling md-5 v0.10.6
+    Checking axum-core v0.5.6
+    Checking yasna v0.5.2
+    Checking hyper-util v0.1.22
+    Checking tower v0.5.3
+    Checking futures-executor v0.3.34
+    Checking windows-sys v0.52.0
+    Checking windows-sys v0.59.0
+    Checking serde_path_to_error v0.1.20
+   Compiling thiserror-impl v2.0.21
+   Compiling syn v2.0.119
+    Checking matchit v0.8.4
+    Checking cpufeatures v0.2.17
+   Compiling hex v0.4.3
+    Checking atomic v0.5.3
+    Checking num_cpus v1.17.0
+    Checking threadpool v1.8.1
+    Checking allo-isolate v0.1.27
+    Checking if-addrs v0.13.4
+    Checking sha2 v0.10.9
+    Checking axum v0.8.9
+    Checking socket2 v0.5.10
+    Checking tokio-rustls v0.26.6
+    Checking futures v0.3.34
+    Checking uuid v1.29.3
+    Checking rcgen v0.13.2
+   Compiling delegate-attr v0.3.1
+    Checking ipnet v2.12.3
+    Checking lazy_static v1.5.1
+    Checking byteorder v1.5.1
+   Compiling flutter_rust_bridge_macros v2.13.0
+    Checking localsound_core v0.1.0 (E:\LocalSound\packages\core)
+    Checking rust_lib_audio_ffi v0.1.0 (E:\LocalSound\packages\audio_ffi\rust)
+error[E0583]: file not found for module `frb_generated`
+ --> packages\audio_ffi\rust\src\lib.rs:1:1
+  |
+1 | mod frb_generated;
+  | ^^^^^^^^^^^^^^^^^^
+  |
+  = help: to create the module `frb_generated`, create file "packages\audio_ffi\rust\src\frb_generated.rs" or "packages\audio_ffi\rust\src\frb_generated\mod.rs"
+  = note: if there is a `mod frb_generated` elsewhere in the crate already, import it with `use crate::...` instead
+For more information about this error, try `rustc --explain E0583`.
+
+
+[2026-12-17T16:08:09.152Z DEBUG frb_codegen\src\library\codegen\parser\hir\flat\parser\syn_item\item_struct_or_enum.rs:36] parse_syn_item_struct_or_enum item_ident=Ident { sym: FfiInitResult, span: bytes(769..782) }
+[2026-12-17T16:08:09.852Z DEBUG frb_codegen\src\library\codegen\parser\hir\flat\parser\syn_item\item_struct_or_enum.rs:36] parse_syn_item_struct_or_enum item_ident=Ident { sym: FfiPeerSummary, span: bytes(1641..1655) }
+[2026-12-17T16:08:09.853Z DEBUG frb_codegen\src\library\codegen\parser\hir\flat\parser\syn_item\item_struct_or_enum.rs:36] parse_syn_item_struct_or_enum item_ident=Ident { sym: CoreRuntime, span: bytes(2676..2687) }
+[2026-12-17T16:08:10.142Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.143Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.144Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=Option < String > ans=Optional(MirTypeOptional { inner: Delegate(String) })
+[2026-12-17T16:08:10.144Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiInitResult ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiInitResult" }), is_exception: false })
+[2026-12-17T16:08:10.145Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.145Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.145Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.145Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=u16 ans=Primitive(U16)
+[2026-12-17T16:08:10.145Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=bool ans=Primitive(Bool)
+[2026-12-17T16:08:10.145Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiPeerSummary ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false })
+[2026-12-17T16:08:10.145Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiInitResult ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiInitResult" }), is_exception: false })
+[2026-12-17T16:08:10.145Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiPeerSummary ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false })
+[2026-12-17T16:08:10.146Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\mod.rs:140] parse_function function name: "init_core_state"
+[2026-12-17T16:08:10.197Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\lifetime.rs:36] parse_function_lifetime name=init_core_state inputs_lifetimes=[[], [], []] output_lifetimes=[] ans=ParseFunctionLifetimeOutput { needs_extend_lifetime_per_arg: [false, false, false] }
+[2026-12-17T16:08:10.198Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.198Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=u16 ans=Primitive(U16)
+[2026-12-17T16:08:10.198Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=bool ans=Primitive(Bool)
+[2026-12-17T16:08:10.212Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=Result < FfiInitResult , String > ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Result < FfiInitResult , String >>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "Result < FfiInitResult , String >" }, segments: [NameComponent { ident: "Result", args: [Type::Path { qself: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { sym: FfiInitResult, span: bytes(3271..3284) }, arguments: PathArguments::None }] } }, Type::Path { qself: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { sym: String, span: bytes(3286..3292) }, arguments: PathArguments::None }] } }] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.212Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiInitResult ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiInitResult" }), is_exception: false })
+[2026-12-17T16:08:10.213Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.213Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\mod.rs:140] parse_function function name: "list_verified_peers"
+[2026-12-17T16:08:10.213Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\lifetime.rs:36] parse_function_lifetime name=list_verified_peers inputs_lifetimes=[] output_lifetimes=[] ans=ParseFunctionLifetimeOutput { needs_extend_lifetime_per_arg: [] }
+[2026-12-17T16:08:10.213Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiPeerSummary ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false })
+[2026-12-17T16:08:10.213Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=Vec < FfiPeerSummary > ans=GeneralList(MirTypeGeneralList { inner: StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false }) })
+[2026-12-17T16:08:10.213Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\mod.rs:140] parse_function function name: "probe_manual_peer"
+[2026-12-17T16:08:10.214Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\lifetime.rs:36] parse_function_lifetime name=probe_manual_peer inputs_lifetimes=[[], []] output_lifetimes=[] ans=ParseFunctionLifetimeOutput { needs_extend_lifetime_per_arg: [false, false] }
+[2026-12-17T16:08:10.214Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.214Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=u16 ans=Primitive(U16)
+[2026-12-17T16:08:10.214Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=Result < FfiPeerSummary , String > ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Result < FfiPeerSummary , String >>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "Result < FfiPeerSummary , String >" }, segments: [NameComponent { ident: "Result", args: [Type::Path { qself: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { sym: FfiPeerSummary, span: bytes(6250..6264) }, arguments: PathArguments::None }] } }, Type::Path { qself: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { sym: String, span: bytes(6266..6272) }, arguments: PathArguments::None }] } }] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.214Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiPeerSummary ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false })
+[2026-12-17T16:08:10.214Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.214Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\mod.rs:140] parse_function function name: "runtime_slot"
+[2026-12-17T16:08:10.214Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\mod.rs:140] parse_function function name: "shutdown_core"
+[2026-12-17T16:08:10.214Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\lifetime.rs:36] parse_function_lifetime name=shutdown_core inputs_lifetimes=[] output_lifetimes=[] ans=ParseFunctionLifetimeOutput { needs_extend_lifetime_per_arg: [] }
+[2026-12-17T16:08:10.215Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=tokio :: runtime :: Runtime ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner< Runtime>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: " Runtime" }, segments: [NameComponent { ident: "tokio", args: [] }, NameComponent { ident: "runtime", args: [] }, NameComponent { ident: "Runtime", args: [] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.215Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=IdentityCert ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<IdentityCert>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "IdentityCert" }, segments: [NameComponent { ident: "IdentityCert", args: [] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.215Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=RegisterDto ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<RegisterDto>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "RegisterDto" }, segments: [NameComponent { ident: "RegisterDto", args: [] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.215Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=PeerStore ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PeerStore>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "PeerStore" }, segments: [NameComponent { ident: "PeerStore", args: [] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.215Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=ControlPlaneServer ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ControlPlaneServer>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "ControlPlaneServer" }, segments: [NameComponent { ident: "ControlPlaneServer", args: [] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.215Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\enum_or_struct.rs:85] Treat CoreRuntime as opaque by compute_default_opaque
+[2026-12-17T16:08:10.215Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=CoreRuntime ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CoreRuntime>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "CoreRuntime" }, segments: [NameComponent { ident: "CoreRuntime", args: [] }] }, reason: Some(StructOrEnumRequireOpaque), ignore: false })
+[2026-12-17T16:08:10.216Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiInitResult ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiInitResult" }), is_exception: false })
+[2026-12-17T16:08:10.216Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiPeerSummary ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false })
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=Option < String > ans=Optional(MirTypeOptional { inner: Delegate(String) })
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiInitResult ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiInitResult" }), is_exception: false })
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=u16 ans=Primitive(U16)
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=bool ans=Primitive(Bool)
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiPeerSummary ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false })
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiInitResult ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiInitResult" }), is_exception: false })
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiPeerSummary ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false })
+[2026-12-17T16:08:10.248Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\mod.rs:140] parse_function function name: "init_core_state"
+[2026-12-17T16:08:10.249Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\lifetime.rs:36] parse_function_lifetime name=init_core_state inputs_lifetimes=[[], [], []] output_lifetimes=[] ans=ParseFunctionLifetimeOutput { needs_extend_lifetime_per_arg: [false, false, false] }
+[2026-12-17T16:08:10.249Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.249Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=u16 ans=Primitive(U16)
+[2026-12-17T16:08:10.249Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=bool ans=Primitive(Bool)
+[2026-12-17T16:08:10.249Z INFO frb_codegen\src\library\codegen\parser\mir\parser\ty\lifetimeable.rs:52] To handle some types, `enable_lifetime: true` may need to be set. Please visit https://fzyzcjy.github.io/flutter_rust_bridge/guides/lifetimes for more details
+[2026-12-17T16:08:10.249Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=Result < FfiInitResult , String > ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Result < FfiInitResult , String >>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "Result < FfiInitResult , String >" }, segments: [NameComponent { ident: "Result", args: [Type::Path { qself: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { sym: FfiInitResult, span: bytes(3271..3284) }, arguments: PathArguments::None }] } }, Type::Path { qself: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { sym: String, span: bytes(3286..3292) }, arguments: PathArguments::None }] } }] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.250Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiInitResult ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiInitResult" }), is_exception: false })
+[2026-12-17T16:08:10.250Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.250Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\mod.rs:140] parse_function function name: "list_verified_peers"
+[2026-12-17T16:08:10.250Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\lifetime.rs:36] parse_function_lifetime name=list_verified_peers inputs_lifetimes=[] output_lifetimes=[] ans=ParseFunctionLifetimeOutput { needs_extend_lifetime_per_arg: [] }
+[2026-12-17T16:08:10.250Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiPeerSummary ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false })
+[2026-12-17T16:08:10.250Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=Vec < FfiPeerSummary > ans=GeneralList(MirTypeGeneralList { inner: StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false }) })
+[2026-12-17T16:08:10.250Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\mod.rs:140] parse_function function name: "probe_manual_peer"
+[2026-12-17T16:08:10.251Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\lifetime.rs:36] parse_function_lifetime name=probe_manual_peer inputs_lifetimes=[[], []] output_lifetimes=[] ans=ParseFunctionLifetimeOutput { needs_extend_lifetime_per_arg: [false, false] }
+[2026-12-17T16:08:10.251Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.251Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=u16 ans=Primitive(U16)
+[2026-12-17T16:08:10.251Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=Result < FfiPeerSummary , String > ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Result < FfiPeerSummary , String >>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "Result < FfiPeerSummary , String >" }, segments: [NameComponent { ident: "Result", args: [Type::Path { qself: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { sym: FfiPeerSummary, span: bytes(6250..6264) }, arguments: PathArguments::None }] } }, Type::Path { qself: None, path: Path { leading_colon: None, segments: [PathSegment { ident: Ident { sym: String, span: bytes(6266..6272) }, arguments: PathArguments::None }] } }] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.251Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiPeerSummary ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false })
+[2026-12-17T16:08:10.251Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=String ans=Delegate(String)
+[2026-12-17T16:08:10.251Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\mod.rs:140] parse_function function name: "runtime_slot"
+[2026-12-17T16:08:10.252Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\mod.rs:140] parse_function function name: "shutdown_core"
+[2026-12-17T16:08:10.252Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\function\real\lifetime.rs:36] parse_function_lifetime name=shutdown_core inputs_lifetimes=[] output_lifetimes=[] ans=ParseFunctionLifetimeOutput { needs_extend_lifetime_per_arg: [] }
+[2026-12-17T16:08:10.252Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=tokio :: runtime :: Runtime ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner< Runtime>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: " Runtime" }, segments: [NameComponent { ident: "tokio", args: [] }, NameComponent { ident: "runtime", args: [] }, NameComponent { ident: "Runtime", args: [] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.252Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=IdentityCert ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<IdentityCert>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "IdentityCert" }, segments: [NameComponent { ident: "IdentityCert", args: [] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.252Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=RegisterDto ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<RegisterDto>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "RegisterDto" }, segments: [NameComponent { ident: "RegisterDto", args: [] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.253Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=PeerStore ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PeerStore>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "PeerStore" }, segments: [NameComponent { ident: "PeerStore", args: [] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.253Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=ControlPlaneServer ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ControlPlaneServer>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "ControlPlaneServer" }, segments: [NameComponent { ident: "ControlPlaneServer", args: [] }] }, reason: None, ignore: false })
+[2026-12-17T16:08:10.253Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\enum_or_struct.rs:85] Treat CoreRuntime as opaque by compute_default_opaque
+[2026-12-17T16:08:10.253Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=CoreRuntime ans=RustAutoOpaqueImplicit(MirTypeRustAutoOpaqueImplicit { ownership_mode: Owned, inner: MirTypeRustOpaque { namespace: Namespace { joined_path: "crate" }, inner: MirRustOpaqueInner(MirLifetimeAwareType { raw: "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CoreRuntime>" }), codec: Moi, dart_api_type: None, brief_name: true }, raw: MirRustAutoOpaqueRaw { string: MirLifetimeAwareType { raw: "CoreRuntime" }, segments: [NameComponent { ident: "CoreRuntime", args: [] }] }, reason: Some(StructOrEnumRequireOpaque), ignore: false })
+[2026-12-17T16:08:10.253Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiInitResult ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiInitResult" }), is_exception: false })
+[2026-12-17T16:08:10.253Z DEBUG frb_codegen\src\library\codegen\parser\mir\parser\ty\ty.rs:15] TypeParserWithContext.parse_type ty=FfiPeerSummary ans=StructRef(MirTypeStructRef { ident: MirStructIdent(NamespacedName { namespace: Namespace { joined_path: "crate" }, name: "FfiPeerSummary" }), is_exception: false })
+[2026-12-17T16:08:10.674Z DEBUG frb_codegen\src\library\commands\dart_fix.rs:12] execute dart_fix base_path="\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust"
+[2026-12-17T16:08:10.674Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm --version" current_dir=None cmd="powershell" "-noprofile" "-command" "& fvm --version"
+[2026-12-17T16:08:13.903Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm --version" stdout=4.3.2
+ stderr=
+[2026-12-17T16:08:13.903Z INFO frb_codegen\src\library\commands\fvm.rs:56] Installing Flutter version via FVM…
+[2026-12-17T16:08:13.903Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm install" current_dir=None cmd="powershell" "-noprofile" "-command" "& fvm install"
+[2026-12-17T16:08:23.199Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm install" stdout=✓ Flutter SDK: SDK Version : 3.41.6 is already installed.
+Dependencies resolved offline.
+✓ Project now uses Flutter SDK : SDK Version : 3.41.6
+ stderr=
+[2026-12-17T16:08:23.200Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm dart fix --apply ." current_dir=Some("\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust") cmd="powershell" "-noprofile" "-command" "& fvm dart fix --apply ."
+[2026-12-17T16:09:23.682Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm dart fix --apply ." stdout=Computing fixes in rust...
+Applying fixes...
+
+frb_generated.dart
+  directives_ordering - 1 fix
+  prefer_final_locals - 11 fixes
+  prefer_single_quotes - 9 fixes
+
+frb_generated.io.dart
+  directives_ordering - 1 fix
+
+lib.dart
+  directives_ordering - 1 fix
+
+23 fixes made in 3 files.
+ stderr=
+[2026-12-17T16:09:23.748Z DEBUG frb_codegen\src\library\commands\dart_format.rs:16] execute dart_format base_path="\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust" line_length=150
+[2026-12-17T16:09:23.749Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm --version" current_dir=None cmd="powershell" "-noprofile" "-command" "& fvm --version"
+[2026-12-17T16:09:26.795Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm --version" stdout=4.3.2
+ stderr=
+[2026-12-17T16:09:26.795Z INFO frb_codegen\src\library\commands\fvm.rs:56] Installing Flutter version via FVM…
+[2026-12-17T16:09:26.795Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm install" current_dir=None cmd="powershell" "-noprofile" "-command" "& fvm install"
+[2026-12-17T16:09:34.475Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm install" stdout=✓ Flutter SDK: SDK Version : 3.41.6 is already installed.
+Dependencies resolved offline.
+✓ Project now uses Flutter SDK : SDK Version : 3.41.6
+ stderr=
+[2026-12-17T16:09:34.475Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & fvm dart format --line-length 150 ." current_dir=Some("\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\lib\\src\\rust") cmd="powershell" "-noprofile" "-command" "& fvm dart format --line-length 150 ."
+[2026-12-17T16:09:38.339Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& fvm dart format --line-length 150 ." stdout=Formatted frb_generated.dart
+Formatted frb_generated.io.dart
+Formatted lib.dart
+Formatted 3 files (3 changed) in 0.01 seconds.
+ stderr=
+[2026-12-17T16:09:38.393Z DEBUG frb_codegen\src\library\commands\format_rust.rs:12] execute format_rust paths=["src\\frb_generated.rs"]
+[2026-12-17T16:09:38.393Z DEBUG frb_codegen\src\library\commands\command_runner.rs:193] execute command: bin=powershell args="-noprofile -command & rustfmt --edition 2018 src`\\frb_generated.rs" current_dir=Some("\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\rust") cmd="powershell" "-noprofile" "-command" "& rustfmt --edition 2018 src`\\frb_generated.rs"
+[2026-12-17T16:09:41.307Z DEBUG frb_codegen\src\library\commands\command_runner.rs:204] command="powershell" "-noprofile" "-command" "& rustfmt --edition 2018 src`\\frb_generated.rs" stdout= stderr=
+[2026-12-17T16:09:41.307Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:26] Guessing toolchain the runner is run into
+[2026-12-17T16:09:41.307Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:367] Checking if "\\\\?\\E:\\LocalSound\\packages\\audio_ffi\\pubspec.yaml" is a workspace root pubspec...
+[2026-12-17T16:09:41.308Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:397] Checking for pubspec at "\\\\?\\E:\\LocalSound\\packages\\pubspec.yaml"
+[2026-12-17T16:09:41.308Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:397] Checking for pubspec at "\\\\?\\E:\\LocalSound\\pubspec.yaml"
+[2026-12-17T16:09:41.308Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:367] Checking if "\\\\?\\E:\\LocalSound\\pubspec.yaml" is a workspace root pubspec...
+[2026-12-17T16:09:41.308Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:54] "\\\\?\\E:\\LocalSound\\packages\\audio_ffi" is in a workspace, with root at "\\\\?\\E:\\LocalSound"
+[2026-12-17T16:09:41.308Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:94] Checking presence of flutter_rust_bridge in dependencies at "\\\\?\\E:\\LocalSound\\packages\\audio_ffi"
+[2026-12-17T16:09:41.308Z DEBUG frb_codegen\src\library\utils\dart_repository\dart_repo.rs:144] Checking presence of flutter_rust_bridge locked as 'direct main' or 'transitive' at "\\\\?\\E:\\LocalSound"

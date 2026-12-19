@@ -8,11 +8,9 @@ import 'models.dart';
 
 /// Refena provider managing the single dedicated FRB worker isolate and projecting
 /// canonical Rust core state into Dart/Flutter.
-final parentIsolateProvider = NotifierProvider<ParentIsolateNotifier, AudioEngineState>(
-  (Ref ref) => ParentIsolateNotifier(),
-);
+final parentIsolateProvider = NotifierProvider<ParentIsolateNotifier, AudioEngineState>((Ref ref) => ParentIsolateNotifier());
 
-final class ParentIsolateNotifier extends Notifier<AudioEngineState> {
+class ParentIsolateNotifier extends Notifier<AudioEngineState> {
   TypedIsolate<AudioWorkerCommand, AudioWorkerEvent>? _worker;
   StreamSubscription<AudioWorkerEvent>? _eventsSub;
 
@@ -24,8 +22,7 @@ final class ParentIsolateNotifier extends Notifier<AudioEngineState> {
     if (_worker != null) {
       return;
     }
-    final TypedIsolate<AudioWorkerCommand, AudioWorkerEvent> worker =
-        await TypedIsolate.spawn<AudioWorkerCommand, AudioWorkerEvent>(
+    final TypedIsolate<AudioWorkerCommand, AudioWorkerEvent> worker = await TypedIsolate.spawn<AudioWorkerCommand, AudioWorkerEvent>(
       audioWorkerEntrypoint,
       debugName: 'localsound_frb_worker',
     );
@@ -41,18 +38,22 @@ final class ParentIsolateNotifier extends Notifier<AudioEngineState> {
     worker.send(command);
   }
 
+  void updateLocalSettingsProjection(AudioSettingsModel settings) {
+    state = state.copyWith(settings: settings);
+  }
+
+  void updateLocalBackgroundProjection(bool background) {
+    state = state.copyWith(backgroundMode: background);
+  }
+
   void _handleWorkerEvent(AudioWorkerEvent event) {
     switch (event) {
       case WorkerInitializedEvent(:final localFingerprint):
-        state = state.copyWith(
-          initialized: true,
-          localFingerprint: localFingerprint,
-        );
+        state = state.copyWith(initialized: true, localFingerprint: localFingerprint, clearError: true);
       case PeersSnapshotEvent(:final peers, :final multicastDegradedWarning):
-        state = state.copyWith(
-          peers: peers,
-          multicastDegradedWarning: multicastDegradedWarning,
-        );
+        state = state.copyWith(peers: peers, multicastDegradedWarning: multicastDegradedWarning, clearError: true);
+      case TelemetrySnapshotEvent(:final telemetry):
+        state = state.copyWith(telemetry: telemetry);
       case WorkerErrorEvent(:final message):
         state = state.copyWith(lastError: message);
     }

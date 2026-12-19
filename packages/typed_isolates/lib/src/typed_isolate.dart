@@ -2,10 +2,7 @@ import 'dart:async';
 import 'dart:isolate';
 
 /// Entrypoint signature executed inside the background Dart worker isolate.
-typedef TypedIsolateEntrypoint<Cmd, Event> = Future<void> Function(
-  Stream<Cmd> commands,
-  void Function(Event event) emit,
-);
+typedef TypedIsolateEntrypoint<Cmd, Event> = Future<void> Function(Stream<Cmd> commands, void Function(Event event) emit);
 
 /// Pure Dart typed bidirectional wrapper over a single background `Isolate`.
 final class TypedIsolate<Cmd, Event> {
@@ -14,10 +11,10 @@ final class TypedIsolate<Cmd, Event> {
     required SendPort commandPort,
     required ReceivePort eventPort,
     required StreamController<Event> eventsController,
-  })  : _isolate = isolate,
-        _commandPort = commandPort,
-        _eventPort = eventPort,
-        _eventsController = eventsController;
+  }) : _isolate = isolate,
+       _commandPort = commandPort,
+       _eventPort = eventPort,
+       _eventsController = eventsController;
 
   final Isolate _isolate;
   final SendPort _commandPort;
@@ -34,47 +31,47 @@ final class TypedIsolate<Cmd, Event> {
     String debugName = 'typed_isolate',
   }) async {
     final handshakePort = ReceivePort();
+    // Ownership transfers to the returned TypedIsolate instance and is closed in dispose().
+    // ignore: close_sinks
     final eventsController = StreamController<Event>.broadcast();
 
-    final isolate = await Isolate.spawn(
-      _isolateBootstrap<Cmd, Event>,
-      _BootstrapPayload<Cmd, Event>(
-        mainPort: handshakePort.sendPort,
-        entrypoint: entrypoint,
-      ),
-      debugName: debugName,
-    );
+    try {
+      final isolate = await Isolate.spawn(
+        _isolateBootstrap<Cmd, Event>,
+        _BootstrapPayload<Cmd, Event>(mainPort: handshakePort.sendPort, entrypoint: entrypoint),
+        debugName: debugName,
+      );
 
-    final commandCompleter = Completer<SendPort>();
-    late final StreamSubscription<dynamic> subscription;
-    subscription = handshakePort.listen((dynamic message) {
-      if (!commandCompleter.isCompleted && message is SendPort) {
-        commandCompleter.complete(message);
-        return;
-      }
-      if (message is Event) {
-        if (!eventsController.isClosed) {
-          eventsController.add(message);
-        }
-      } else if (message is _IsolateErrorEnvelope) {
-        if (!eventsController.isClosed) {
-          eventsController.addError(
-            StateError(message.error),
-            StackTrace.fromString(message.stackTrace),
-          );
-        }
-      }
-    }, onDone: () {
-      unawaited(subscription.cancel());
-    });
+      final commandCompleter = Completer<SendPort>();
+      late final StreamSubscription<dynamic> subscription;
+      subscription = handshakePort.listen(
+        (dynamic message) {
+          if (!commandCompleter.isCompleted && message is SendPort) {
+            commandCompleter.complete(message);
+            return;
+          }
+          if (message is Event) {
+            if (!eventsController.isClosed) {
+              eventsController.add(message);
+            }
+          } else if (message is _IsolateErrorEnvelope) {
+            if (!eventsController.isClosed) {
+              eventsController.addError(StateError(message.error), StackTrace.fromString(message.stackTrace));
+            }
+          }
+        },
+        onDone: () {
+          unawaited(subscription.cancel());
+        },
+      );
 
-    final commandPort = await commandCompleter.future;
-    return TypedIsolate._(
-      isolate: isolate,
-      commandPort: commandPort,
-      eventPort: handshakePort,
-      eventsController: eventsController,
-    );
+      final commandPort = await commandCompleter.future;
+      return TypedIsolate._(isolate: isolate, commandPort: commandPort, eventPort: handshakePort, eventsController: eventsController);
+    } catch (_) {
+      handshakePort.close();
+      await eventsController.close();
+      rethrow;
+    }
   }
 
   /// Dispatches a typed command to the worker isolate.
@@ -98,10 +95,7 @@ final class TypedIsolate<Cmd, Event> {
 }
 
 final class _BootstrapPayload<Cmd, Event> {
-  const _BootstrapPayload({
-    required this.mainPort,
-    required this.entrypoint,
-  });
+  const _BootstrapPayload({required this.mainPort, required this.entrypoint});
 
   final SendPort mainPort;
   final TypedIsolateEntrypoint<Cmd, Event> entrypoint;
@@ -119,13 +113,16 @@ Future<void> _isolateBootstrap<Cmd, Event>(_BootstrapPayload<Cmd, Event> payload
   payload.mainPort.send(commandReceivePort.sendPort);
 
   final commandController = StreamController<Cmd>();
-  final subscription = commandReceivePort.listen((dynamic raw) {
-    if (raw is Cmd) {
-      commandController.add(raw);
-    }
-  }, onDone: () {
-    unawaited(commandController.close());
-  });
+  final subscription = commandReceivePort.listen(
+    (dynamic raw) {
+      if (raw is Cmd) {
+        commandController.add(raw);
+      }
+    },
+    onDone: () {
+      unawaited(commandController.close());
+    },
+  );
 
   try {
     await payload.entrypoint(commandController.stream, (Event event) {

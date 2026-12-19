@@ -16,6 +16,9 @@ fn ring_provider() -> CryptoProvider {
     rustls::crypto::ring::default_provider()
 }
 
+/// Observed peer certificate uppercase SHA-256 fingerprint captured during TLS handshake.
+pub type ObservedFingerprint = Arc<Mutex<Option<String>>>;
+
 /// Computes the uppercase-hex SHA-256 digest of a DER-encoded X.509 certificate.
 pub fn sha256_der_upper_hex(cert_der: &[u8]) -> String {
     let digest = Sha256::digest(cert_der);
@@ -206,7 +209,7 @@ pub fn build_server_config(identity: &IdentityCert) -> Result<Arc<ServerConfig>>
 pub fn build_client_config(
     identity: &IdentityCert,
     expected_server_fingerprint: Option<String>,
-) -> Result<(Arc<ClientConfig>, Arc<Mutex<Option<String>>>)> {
+) -> Result<(Arc<ClientConfig>, ObservedFingerprint)> {
     let provider = Arc::new(ring_provider());
     let (verifier, observed) = PinningServerCertVerifier::new(expected_server_fingerprint);
     let config = ClientConfig::builder_with_provider(provider)
@@ -214,4 +217,7 @@ pub fn build_client_config(
         .map_err(|e| LocalSoundError::Crypto(e.to_string()))?
         .dangerous()
         .with_custom_certificate_verifier(Arc::new(verifier))
-        .with_client_auth
+        .with_client_auth_cert(vec![identity.cert_der.clone()], identity.private_key())
+        .map_err(|e| LocalSoundError::Crypto(e.to_string()))?;
+    Ok((Arc::new(config), observed))
+}

@@ -9,7 +9,6 @@ build/
 .flutter-plugins
 .flutter-plugins-dependencies
 *.iml
-.fvm/flutter_sdk
 
 # Native build artifacts
 packages/audio_ffi/rust_builder/android/.cxx/
@@ -21,3 +20,6 @@ packages/audio_ffi/rust_builder/macos/Flutter/ephemeral/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# FVM Version Cache
+.fvm/
