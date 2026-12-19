@@ -38,6 +38,8 @@ $env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
 $flutterBat = "C:\Users\Umer\fvm\versions\3.41.6\bin\flutter.bat"
 if (-not (Test-Path $flutterBat)) {
     $flutterBat = "fvm flutter"
+} else {
+    $env:FLUTTER_ROOT = "C:\Users\Umer\fvm\versions\3.41.6"
 }
 
 Write-Output "`n=== Step 3: Build Flutter Windows Release ($appVersion) ==="
@@ -68,11 +70,11 @@ if ($SkipInstaller) {
 }
 
 Write-Output "`n=== Step 4: Compile Inno Setup 6 Installer ==="
-$isccCandidates = @(
+$isccCandidates = @(@(
     (Get-Command iscc -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -ErrorAction SilentlyContinue),
     "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
     "C:\Program Files\Inno Setup 6\ISCC.exe"
-) | Where-Object { $_ -and (Test-Path $_) }
+) | Where-Object { $_ -and (Test-Path $_) })
 
 if ($isccCandidates.Count -eq 0) {
     throw "Inno Setup 6 ISCC.exe not found. Install Inno Setup 6 or run with -SkipInstaller."

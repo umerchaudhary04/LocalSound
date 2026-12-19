@@ -22,9 +22,15 @@ function Resolve-Symlinks {
             $realPath += '/'
         }
 
-        $item = Get-Item $realPath
-        if ($item.LinkTarget) {
-            $realPath = $item.LinkTarget.Replace('\', '/')
+        $item = Get-Item $realPath -Force
+        $linkTarget = $null
+        if ($item.PSObject.Properties['LinkTarget'] -and $item.LinkTarget) {
+            $linkTarget = $item.LinkTarget
+        } elseif ($item.PSObject.Properties['Target'] -and $item.Target) {
+            $linkTarget = if ($item.Target -is [array]) { $item.Target[0] } else { $item.Target }
+        }
+        if ($linkTarget) {
+            $realPath = $linkTarget.Replace('\', '/')
         }
     }
     $realPath

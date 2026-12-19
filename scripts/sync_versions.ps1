@@ -19,7 +19,11 @@ $PackagePubspecs = @(
 )
 
 function Get-TomlPackageVersion {
-    param([string]$Path, [string]$SectionHeader)
+    param(
+        [string]$Path,
+        [string]$SectionHeader,
+        [string]$WorkspaceVersion = $null
+    )
     $lines = Get-Content -Path $Path -Encoding UTF8
     $inSection = $false
     foreach ($line in $lines) {
@@ -29,6 +33,12 @@ function Get-TomlPackageVersion {
         }
         if ($inSection -and $line -match '^\s*version\s*=\s*"([^"]+)"') {
             return $Matches[1].Trim()
+        }
+        if ($inSection -and $line -match '^\s*version\.workspace\s*=\s*true\b') {
+            if ($WorkspaceVersion) {
+                return $WorkspaceVersion
+            }
+            throw "version.workspace = true in $Path without a workspace version"
         }
     }
     throw "Failed to find version under [$SectionHeader] in $Path"
@@ -44,6 +54,10 @@ function Set-TomlPackageVersion {
         if ($lines[$i] -match '^\s*\[(.+?)\]\s*$') {
             $inSection = ($Matches[1].Trim() -eq $SectionHeader)
             continue
+        }
+        if ($inSection -and $lines[$i] -match '^\s*version\.workspace\s*=\s*true\b') {
+            $updated = $true
+            break
         }
         if ($inSection -and $lines[$i] -match '^(\s*version\s*=\s*")[^"]+(".*)$') {
             $lines[$i] = "$($Matches[1])$NewVersion$($Matches[2])"
@@ -99,10 +113,14 @@ if (-not [string]::IsNullOrWhiteSpace($SetVersion)) {
     Write-Output "Updated all Cargo and Pub manifests to version $SetVersion"
 }
 
+$workspaceVersion = Get-TomlPackageVersion -Path $CargoRootPath -SectionHeader "workspace.package"
+$coreVersion = Get-TomlPackageVersion -Path $CoreCargoPath -SectionHeader "package" -WorkspaceVersion $workspaceVersion
+$ffiVersion = Get-TomlPackageVersion -Path $FfiCargoPath -SectionHeader "package" -WorkspaceVersion $workspaceVersion
+
 $records = @(
-    [pscustomobject]@{ File = "Cargo.toml [workspace.package]"; Version = (Get-TomlPackageVersion -Path $CargoRootPath -SectionHeader "workspace.package"); Base = (Get-TomlPackageVersion -Path $CargoRootPath -SectionHeader "workspace.package") },
-    [pscustomobject]@{ File = "packages/core/Cargo.toml"; Version = (Get-TomlPackageVersion -Path $CoreCargoPath -SectionHeader "package"); Base = (Get-TomlPackageVersion -Path $CoreCargoPath -SectionHeader "package") },
-    [pscustomobject]@{ File = "packages/audio_ffi/rust/Cargo.toml"; Version = (Get-TomlPackageVersion -Path $FfiCargoPath -SectionHeader "package"); Base = (Get-TomlPackageVersion -Path $FfiCargoPath -SectionHeader "package") }
+    [pscustomobject]@{ File = "Cargo.toml [workspace.package]"; Version = $workspaceVersion; Base = $workspaceVersion },
+    [pscustomobject]@{ File = "packages/core/Cargo.toml"; Version = $coreVersion; Base = $coreVersion },
+    [pscustomobject]@{ File = "packages/audio_ffi/rust/Cargo.toml"; Version = $ffiVersion; Base = $ffiVersion }
 )
 
 $appVer = Get-PubspecVersion -Path $AppPubspecPath
