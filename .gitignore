@@ -23,3 +23,6 @@ Thumbs.db
 
 # FVM Version Cache
 .fvm/
+
+# Release Installers & Bundles
+dist/

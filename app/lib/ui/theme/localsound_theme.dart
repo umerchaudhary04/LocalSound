@@ -73,6 +73,11 @@ ThemeData buildLocalSoundTheme(Brightness brightness, {TargetPlatform? platformO
     brightness: brightness,
     colorScheme: colorScheme,
     platform: platformOverride,
+    visualDensity: VisualDensity.standard,
+    materialTapTargetSize: MaterialTapTargetSize.padded,
+    filledButtonTheme: const FilledButtonThemeData(style: ButtonStyle(minimumSize: WidgetStatePropertyAll<Size>(Size(48, 48)))),
+    outlinedButtonTheme: const OutlinedButtonThemeData(style: ButtonStyle(minimumSize: WidgetStatePropertyAll<Size>(Size(48, 48)))),
+    textButtonTheme: const TextButtonThemeData(style: ButtonStyle(minimumSize: WidgetStatePropertyAll<Size>(Size(48, 48)))),
     cardTheme: CardThemeData(
       elevation: 0,
       shape: RoundedRectangleBorder(

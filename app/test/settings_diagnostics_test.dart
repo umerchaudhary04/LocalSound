@@ -80,12 +80,15 @@ void main() {
     expect(find.textContaining('200 ms'), findsOneWidget);
 
     // Toggle Bit-Perfect 1.0x
+    await tester.ensureVisible(find.text('Bit-Perfect 1.0x'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Bit-Perfect 1.0x'));
     await tester.pump();
     expect(fakeWorker.sentCommands.whereType<UpdateAudioSettingsCommand>().last.settings.driftMode, DriftControlMode.bitPerfect1x);
 
     // Expand Diagnostics accordion
-    await tester.dragUntilVisible(find.byKey(const Key('diagnostics_accordion')), find.byType(ListView).first, const Offset(0, -300));
+    await tester.ensureVisible(find.byKey(const Key('diagnostics_accordion')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('diagnostics_accordion')));
     await tester.pumpAndSettle();
 
@@ -99,7 +102,9 @@ void main() {
 
     expect(find.text('6-Step LAN Discovery Checklist'), findsOneWidget);
     expect(find.text('1. Avoid Guest Wi-Fi Networks'), findsOneWidget);
-    await tester.dragUntilVisible(find.text('6. Manual IP & CIDR Fallback'), find.byType(ListView).first, const Offset(0, -300));
+    await tester.dragUntilVisible(find.text('6. Manual IP & CIDR Fallback'), find.byType(ListView), const Offset(0, -300));
+    await tester.ensureVisible(find.text('6. Manual IP & CIDR Fallback'));
+    await tester.pumpAndSettle();
     expect(find.text('6. Manual IP & CIDR Fallback'), findsOneWidget);
   });
 }
