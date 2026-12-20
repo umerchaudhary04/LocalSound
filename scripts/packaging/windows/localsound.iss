@@ -44,9 +44,9 @@ Name: "firewallrule"; Description: "Allow LocalSound LAN audio & discovery (TCP/
 Source: "{#ReleaseDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\LocalSound"; Filename: "{app}\localsound_app.exe"
+Name: "{group}\LocalSound"; Filename: "{app}\localsound_app.exe"; IconFilename: "{app}\localsound_app.exe"
 Name: "{group}\{cm:UninstallProgram,LocalSound}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\LocalSound"; Filename: "{app}\localsound_app.exe"; Tasks: desktopicon
+Name: "{autodesktop}\LocalSound"; Filename: "{app}\localsound_app.exe"; IconFilename: "{app}\localsound_app.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "netsh.exe"; Parameters: "advfirewall firewall add rule name=""LocalSound LAN Control (TCP 53317)"" dir=in action=allow program=""{app}\localsound_app.exe"" protocol=TCP localport=53317 profile=private"; Flags: runhidden; Tasks: firewallrule; Check: IsAdminInstallMode

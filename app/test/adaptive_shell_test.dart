@@ -29,6 +29,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('desktop_navigation_rail')), findsOneWidget);
+    expect(find.byKey(const Key('desktop_rail_brand_icon')), findsOneWidget);
     expect(find.byKey(const Key('mobile_navigation_bar')), findsNothing);
     expect(find.text('Radar'), findsOneWidget);
     expect(find.text('Stream'), findsOneWidget);
@@ -62,6 +63,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('mobile_navigation_bar')), findsOneWidget);
+    expect(find.byKey(const Key('mobile_appbar_brand_icon')), findsOneWidget);
     expect(find.byKey(const Key('desktop_navigation_rail')), findsNothing);
     expect(find.text('Receive'), findsOneWidget);
     expect(find.text('Cast'), findsOneWidget);

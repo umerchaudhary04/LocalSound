@@ -86,6 +86,10 @@ class LocalSoundShell extends StatelessWidget {
                   children: <Widget>[
                     NavigationRail(
                       key: const Key('desktop_navigation_rail'),
+                      leading: const Padding(
+                        padding: EdgeInsets.only(top: 12, bottom: 16),
+                        child: _BrandMark(key: Key('desktop_rail_brand_icon'), size: 40),
+                      ),
                       selectedIndex: activeIndex,
                       labelType: NavigationRailLabelType.all,
                       onDestinationSelected: (int index) => context.ref.global.dispatch(SetActiveNavIndexAction(index)),
@@ -111,7 +115,14 @@ class LocalSoundShell extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.app.title),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const _BrandMark(key: Key('mobile_appbar_brand_icon'), size: 28),
+            const SizedBox(width: 10),
+            Text(t.app.title),
+          ],
+        ),
         actions: <Widget>[
           Chip(avatar: const Icon(Icons.smartphone_rounded, size: 18), label: Text(t.app.mobileMode)),
           ConstrainedBox(
@@ -141,6 +152,22 @@ class LocalSoundShell extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _BrandMark extends StatelessWidget {
+  const _BrandMark({super.key, required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(size * 0.22),
+        child: Image.asset('assets/icon/localsound_icon.png', width: size, height: size, fit: BoxFit.cover, filterQuality: FilterQuality.medium),
       ),
     );
   }

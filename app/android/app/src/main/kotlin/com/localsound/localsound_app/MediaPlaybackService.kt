@@ -101,7 +101,7 @@ class MediaPlaybackService : Service() {
             )
 
             val notification = NotificationCompat.Builder(context, CHANNEL_INCOMING)
-                .setSmallIcon(android.R.drawable.stat_sys_headset)
+                .setSmallIcon(R.drawable.ic_stat_localsound)
                 .setContentTitle("Incoming audio from $senderAlias")
                 .setContentText("Tap Accept to start LAN audio playback")
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -255,7 +255,7 @@ class MediaPlaybackService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_PLAYBACK)
-            .setSmallIcon(android.R.drawable.stat_sys_headset)
+            .setSmallIcon(R.drawable.ic_stat_localsound)
             .setContentTitle("LocalSound — $peerAlias")
             .setContentText(if (isPaused) "Audio Paused" else "Streaming lossless-fed LAN audio")
             .setContentIntent(contentIntent)
