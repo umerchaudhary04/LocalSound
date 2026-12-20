@@ -113,18 +113,28 @@ class LocalSoundShell extends StatelessWidget {
       );
     }
 
+    final bool showMobileChip = MediaQuery.sizeOf(context).width >= 540;
+
     return Scaffold(
       appBar: AppBar(
         title: Row(
-          mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             const _BrandMark(key: Key('mobile_appbar_brand_icon'), size: 28),
             const SizedBox(width: 10),
-            Text(t.app.title),
+            Flexible(child: Text(t.app.title, overflow: TextOverflow.ellipsis)),
           ],
         ),
         actions: <Widget>[
-          Chip(avatar: const Icon(Icons.smartphone_rounded, size: 18), label: Text(t.app.mobileMode)),
+          if (showMobileChip)
+            Chip(avatar: const Icon(Icons.smartphone_rounded, size: 18), label: Text(t.app.mobileMode))
+          else
+            Tooltip(
+              message: t.app.mobileMode,
+              child: Semantics(
+                label: t.app.mobileMode,
+                child: const Padding(padding: EdgeInsets.symmetric(horizontal: 6), child: Icon(Icons.smartphone_rounded, size: 20)),
+              ),
+            ),
           ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             child: IconButton(
